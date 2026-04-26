@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JM Estrella – OOP Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --lb:#C3E7F1;--ms:#519CAB;--ms2:#3D7A88;--ms3:#2A5A66;
+  --sf:#FFC64F;--sf2:#F0AA20;--sf3:#C88A10;
+  --gm:#20373B;--gm2:#162629;--gm3:#0E1B1D;
+  --white:#FFFFFF;--off:#F0F8FA;
+  --grad1:linear-gradient(135deg,#0E1B1D 0%,#20373B 40%,#2A5A66 70%,#3D7A88 100%);
+  --grad2:linear-gradient(135deg,#519CAB 0%,#3D7A88 50%,#20373B 100%);
+  --grad3:linear-gradient(135deg,#FFC64F 0%,#F0AA20 100%);
+  --glass:rgba(255,255,255,0.07);
+  --glass-border:rgba(195,231,241,0.15);
+  --glass-shadow:0 8px 32px rgba(14,27,29,0.35);
+  --card-glass:rgba(240,248,250,0.92);
+  --card-border:rgba(81,156,171,0.18);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--gm3);color:var(--white);line-height:1.7;overflow-x:hidden;min-height:100vh;}
+
+/* BACKGROUND */
+body::before{content:'';position:fixed;inset:0;background:var(--grad1);z-index:-2;}
+body::after{content:'';position:fixed;top:-30%;right:-20%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(81,156,171,0.12) 0%,transparent 65%);z-index:-1;pointer-events:none;}
+.bg-orb2{position:fixed;bottom:-20%;left:-10%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,198,79,0.07) 0%,transparent 65%);z-index:-1;pointer-events:none;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);background:rgba(14,27,29,0.6);border-bottom:1px solid var(--glass-border);}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-mono{width:34px;height:34px;border-radius:10px;background:var(--grad3);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--gm);font-style:italic;font-weight:600;flex-shrink:0;box-shadow:0 2px 12px rgba(255,198,79,0.3);}
+.nav-title{font-size:0.8rem;font-weight:500;color:rgba(195,231,241,0.9);letter-spacing:0.02em;}
+.nav-sub{font-size:0.65rem;color:rgba(195,231,241,0.4);letter-spacing:0.06em;text-transform:uppercase;}
+.nav-links{display:flex;gap:4px;list-style:none;}
+.nav-links a{font-size:0.72rem;font-weight:500;color:rgba(195,231,241,0.55);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.25s;cursor:pointer;padding:0.32rem 0.85rem;border-radius:8px;}
+.nav-links a:hover{color:var(--lb);background:rgba(195,231,241,0.08);}
+.nav-links a.active{color:var(--sf);background:rgba(255,198,79,0.12);box-shadow:inset 0 0 0 1px rgba(255,198,79,0.2);}
+
+/* PAGES */
+.page{display:none;padding-top:56px;min-height:100vh;}
+.page.active{display:block;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+.anim{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.anim.visible{opacity:1;transform:translateY(0);}
+
+/* GLASS CARD */
+.glass{backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;box-shadow:var(--glass-shadow);}
+.glass-light{backdrop-filter:blur(20px) saturate(200%);-webkit-backdrop-filter:blur(20px) saturate(200%);background:rgba(240,248,250,0.08);border:1px solid rgba(195,231,241,0.12);border-radius:16px;}
+
+/* ── HOME ── */
+.hero{min-height:calc(100vh - 56px);display:flex;align-items:center;padding:3rem 2.5rem;position:relative;}
+.hero-inner{max-width:900px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.1fr 0.9fr;gap:3rem;align-items:center;}
+.hero-left .eyebrow{font-size:0.67rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--ms);margin-bottom:1.1rem;display:flex;align-items:center;gap:0.5rem;animation:fadeUp 0.6s ease both;}
+.hero-left .eyebrow::before{content:'';width:20px;height:1.5px;background:var(--ms);border-radius:2px;}
+.hero-greeting{font-family:'Playfair Display',serif;font-size:clamp(3rem,5vw,4.2rem);line-height:1.08;color:var(--white);margin-bottom:0.4rem;animation:fadeUp 0.6s 0.08s ease both;}
+.hero-greeting em{color:var(--sf);font-style:italic;}
+.hero-school{font-size:0.82rem;color:rgba(195,231,241,0.55);font-weight:300;margin-bottom:0.15rem;animation:fadeUp 0.6s 0.12s ease both;}
+.hero-section-txt{font-size:0.75rem;color:rgba(195,231,241,0.35);margin-bottom:1.5rem;animation:fadeUp 0.6s 0.16s ease both;}
+.hero-divider{width:36px;height:2px;background:var(--grad3);margin-bottom:1.4rem;border-radius:2px;animation:fadeUp 0.6s 0.2s ease both;}
+.hero-desc{font-size:0.875rem;color:rgba(195,231,241,0.65);font-weight:300;line-height:1.9;max-width:400px;animation:fadeUp 0.6s 0.24s ease both;}
+.hero-traits{display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:1.2rem;animation:fadeUp 0.6s 0.28s ease both;}
+.trait{font-size:0.65rem;padding:0.22rem 0.72rem;border:1px solid rgba(195,231,241,0.15);border-radius:20px;color:rgba(195,231,241,0.45);backdrop-filter:blur(4px);transition:all 0.25s;}
+.trait:hover{border-color:rgba(255,198,79,0.4);color:var(--sf);}
+
+/* HERO CARD */
+.hero-card{animation:fadeUp 0.7s 0.15s ease both;}
+.hero-card .glass{padding:1.75rem;}
+.info-row{padding:0.8rem 0;border-bottom:1px solid rgba(195,231,241,0.07);}
+.info-row:last-child{border-bottom:none;padding-bottom:0;}
+.info-row:first-child{padding-top:0;}
+.info-lbl{font-size:0.6rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:rgba(195,231,241,0.28);margin-bottom:0.16rem;}
+.info-val{font-size:0.85rem;color:rgba(195,231,241,0.88);font-weight:300;}
+.info-val strong{font-weight:500;color:var(--lb);}
+
+/* INTRO BAND */
+.intro-band{padding:2.5rem;}
+.intro-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr;gap:2.5rem;align-items:start;}
+.intro-card{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(255,255,255,0.05);border:1px solid rgba(195,231,241,0.1);border-radius:16px;padding:1.5rem;}
+.intro-card p{font-size:0.875rem;color:rgba(195,231,241,0.65);font-weight:300;line-height:1.9;margin-bottom:0.6rem;}
+.intro-card p strong{color:var(--lb);font-weight:500;}
+.goals-glass{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(255,198,79,0.05);border:1px solid rgba(255,198,79,0.15);border-radius:16px;padding:1.25rem;}
+.goals-glass h4{font-family:'Playfair Display',serif;font-size:0.92rem;color:var(--sf);margin-bottom:0.85rem;font-style:italic;}
+.goal-item{display:flex;align-items:flex-start;gap:0.6rem;margin-bottom:0.5rem;font-size:0.81rem;color:rgba(195,231,241,0.6);}
+.goal-dot{width:5px;height:5px;border-radius:50%;background:var(--sf);flex-shrink:0;margin-top:0.5rem;}
+
+/* OVERVIEW */
+.overview{max-width:900px;margin:0 auto;padding:2.5rem;}
+.ov-eyebrow{font-size:0.63rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--ms);margin-bottom:0.35rem;}
+.ov-title{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--white);margin-bottom:1.5rem;font-style:italic;}
+.page-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0.875rem;margin-bottom:2.5rem;}
+.page-card{backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);background:rgba(255,255,255,0.05);border:1px solid rgba(195,231,241,0.12);border-radius:16px;padding:1.4rem;cursor:pointer;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);}
+.page-card:hover{transform:translateY(-5px) scale(1.01);background:rgba(255,255,255,0.09);border-color:rgba(195,231,241,0.25);box-shadow:0 16px 40px rgba(14,27,29,0.4);}
+.page-card-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:0.75rem;font-size:16px;}
+.icon-a{background:linear-gradient(135deg,var(--sf),var(--sf2));}
+.icon-b{background:linear-gradient(135deg,var(--ms),var(--ms2));}
+.icon-c{background:linear-gradient(135deg,rgba(195,231,241,0.3),rgba(81,156,171,0.2));border:1px solid rgba(195,231,241,0.2);}
+.page-card h3{font-size:0.9rem;font-weight:600;color:var(--white);margin-bottom:0.3rem;}
+.page-card p{font-size:0.76rem;color:rgba(195,231,241,0.5);font-weight:300;line-height:1.6;}
+
+/* RUBRIC */
+.rubric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;}
+.rubric-card{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(255,255,255,0.04);border:1px solid rgba(195,231,241,0.1);border-radius:12px;padding:1rem;transition:all 0.25s;}
+.rubric-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(195,231,241,0.2);}
+.rubric-pts{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--sf);font-style:italic;}
+.rubric-pts span{font-size:0.7rem;color:rgba(195,231,241,0.35);font-style:normal;font-family:'Inter',sans-serif;font-weight:300;}
+.rubric-card p{font-size:0.74rem;color:rgba(195,231,241,0.5);margin-top:0.15rem;line-height:1.45;}
+.rubric-total{background:linear-gradient(135deg,rgba(255,198,79,0.12),rgba(255,198,79,0.06));border:1px solid rgba(255,198,79,0.2);border-radius:12px;padding:1.1rem;text-align:center;margin-top:0.75rem;}
+.rubric-total .rubric-pts{font-size:2rem;}
+.rubric-total p{color:rgba(255,198,79,0.5);font-size:0.74rem;}
+
+/* ── MIDTERM ── */
+.section{padding:2.5rem;max-width:940px;margin:0 auto;}
+.section-eyebrow{font-size:0.63rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--ms);margin-bottom:0.35rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.5vw,2rem);color:var(--white);line-height:1.2;margin-bottom:1.75rem;font-style:italic;}
+
+/* CATEGORY BLOCKS */
+.cat-block{margin-bottom:2.5rem;}
+.cat-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;}
+.cat-pill{font-size:0.63rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:0.28rem 0.85rem;border-radius:20px;flex-shrink:0;}
+.pill-quiz{background:rgba(255,198,79,0.15);color:var(--sf);border:1px solid rgba(255,198,79,0.25);}
+.pill-sw{background:rgba(81,156,171,0.12);color:var(--lb);border:1px solid rgba(81,156,171,0.2);}
+.pill-act{background:rgba(195,231,241,0.08);color:rgba(195,231,241,0.7);border:1px solid rgba(195,231,241,0.15);}
+.pill-exam{background:rgba(61,122,136,0.15);color:var(--ms);border:1px solid rgba(61,122,136,0.25);}
+.pill-assign{background:rgba(255,198,79,0.08);color:rgba(255,198,79,0.7);border:1px solid rgba(255,198,79,0.15);}
+.cat-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(195,231,241,0.15),transparent);}
+
+/* CARDS */
+.card{backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);background:rgba(240,248,250,0.06);border:1px solid rgba(195,231,241,0.12);border-radius:16px;padding:1.4rem;margin-bottom:0.875rem;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);}
+.card:hover{transform:translateY(-3px);background:rgba(240,248,250,0.09);border-color:rgba(195,231,241,0.22);box-shadow:0 12px 36px rgba(14,27,29,0.4);}
+.card-top{display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.6rem;}
+.badge{min-width:32px;height:32px;border-radius:9px;font-size:0.62rem;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0 7px;letter-spacing:0.04em;}
+.badge-sf{background:var(--grad3);color:var(--gm);box-shadow:0 2px 10px rgba(255,198,79,0.3);}
+.badge-ms{background:linear-gradient(135deg,var(--ms),var(--ms2));color:var(--white);box-shadow:0 2px 10px rgba(81,156,171,0.3);}
+.badge-gm{background:rgba(195,231,241,0.12);color:var(--lb);border:1px solid rgba(195,231,241,0.2);}
+.badge-lb{background:rgba(195,231,241,0.18);color:var(--gm);border:1px solid rgba(195,231,241,0.3);}
+.card h3{font-size:0.95rem;font-weight:600;color:var(--white);line-height:1.3;}
+.card-meta{font-size:0.68rem;color:rgba(195,231,241,0.38);margin-bottom:0.6rem;letter-spacing:0.02em;}
+.card p{font-size:0.845rem;color:rgba(195,231,241,0.6);font-weight:300;margin-bottom:0.45rem;line-height:1.75;}
+.card p strong{color:rgba(195,231,241,0.9);font-weight:500;}
+
+/* SCORE */
+.score-wrap{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;}
+.score-badge{display:inline-flex;align-items:baseline;gap:3px;background:var(--grad3);color:var(--gm);font-size:1rem;font-weight:700;padding:0.3rem 1rem;border-radius:9px;font-family:'Playfair Display',serif;font-style:italic;box-shadow:0 2px 12px rgba(255,198,79,0.3);}
+.score-badge small{font-size:0.7rem;font-style:normal;font-family:'Inter',sans-serif;opacity:0.65;font-weight:400;}
+.score-lbl{font-size:0.76rem;color:rgba(195,231,241,0.45);}
+
+/* TAGS */
+.tags{display:flex;flex-wrap:wrap;gap:0.32rem;margin:0.35rem 0 0.6rem;}
+.tag{font-size:0.64rem;padding:0.18rem 0.6rem;border-radius:20px;font-weight:400;backdrop-filter:blur(4px);}
+.t-lb{background:rgba(195,231,241,0.1);color:rgba(195,231,241,0.7);border:1px solid rgba(195,231,241,0.15);}
+.t-ms{background:rgba(81,156,171,0.1);color:var(--lb);border:1px solid rgba(81,156,171,0.2);}
+.t-sf{background:rgba(255,198,79,0.1);color:var(--sf);border:1px solid rgba(255,198,79,0.2);}
+.t-gm{background:rgba(195,231,241,0.06);color:rgba(195,231,241,0.55);border:1px solid rgba(195,231,241,0.1);}
+
+/* INLINE CODE */
+.ic{font-size:0.79rem;background:rgba(81,156,171,0.12);padding:0.1rem 0.42rem;border-radius:5px;color:var(--lb);font-family:'Courier New',monospace;border:1px solid rgba(81,156,171,0.18);}
+
+/* CODE BLOCK */
+code.blk{display:block;background:rgba(14,27,29,0.8);border:1px solid rgba(195,231,241,0.1);color:var(--lb);border-radius:10px;padding:1rem 1.2rem;font-size:0.77rem;font-family:'Courier New',Courier,monospace;white-space:pre;overflow-x:auto;margin:0.7rem 0;line-height:1.7;backdrop-filter:blur(8px);}
+
+/* OUTPUT */
+.out-lbl{font-size:0.6rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--ms);margin:0.75rem 0 0.3rem;display:flex;align-items:center;gap:0.4rem;}
+.out-lbl::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--ms);display:inline-block;}
+.out-box{background:rgba(14,27,29,0.5);border:1px solid rgba(195,231,241,0.08);border-left:2px solid var(--ms);border-radius:0 10px 10px 0;padding:0.8rem 1.1rem;margin:0.3rem 0 0.75rem;backdrop-filter:blur(8px);}
+.out-box p{font-family:'Courier New',Courier,monospace;font-size:0.76rem;color:rgba(195,231,241,0.8);line-height:1.85;white-space:pre-wrap;}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;margin:0.75rem 0;border-radius:10px;border:1px solid rgba(195,231,241,0.1);}
+.var-table,.exp-table{width:100%;border-collapse:collapse;font-size:0.78rem;}
+.var-table th,.exp-table th{background:rgba(32,55,59,0.8);color:var(--lb);font-weight:500;font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.65rem 0.9rem;text-align:left;backdrop-filter:blur(4px);}
+.var-table td,.exp-table td{padding:0.55rem 0.9rem;border-bottom:1px solid rgba(195,231,241,0.06);color:rgba(195,231,241,0.7);font-size:0.77rem;}
+.var-table tr:last-child td,.exp-table tr:last-child td{border-bottom:none;}
+.var-table tr:nth-child(even) td,.exp-table tr:nth-child(even) td{background:rgba(195,231,241,0.03);}
+.var-table td:first-child{font-family:'Courier New',monospace;color:rgba(195,231,241,0.9);}
+.var-table td.type{color:var(--lb);}
+.var-table td.vtype{color:rgba(100,180,220,0.8);}
+.var-table td.mem{color:rgba(100,200,150,0.8);}
+.exp-table td:first-child{font-family:'Courier New',monospace;color:var(--ms);font-size:0.72rem;white-space:nowrap;}
+
+/* REFLECTION */
+.ref{background:linear-gradient(135deg,rgba(81,156,171,0.08),rgba(81,156,171,0.03));border:1px solid rgba(81,156,171,0.15);border-left:2px solid var(--ms);border-radius:0 10px 10px 0;padding:0.9rem 1.1rem;margin-top:0.75rem;backdrop-filter:blur(4px);}
+.ref-lbl{font-size:0.6rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--ms);margin-bottom:0.25rem;display:flex;align-items:center;gap:0.4rem;}
+.ref-lbl::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ms);}
+.ref p{font-size:0.83rem;color:rgba(195,231,241,0.55);font-style:italic;font-weight:300;line-height:1.85;}
+
+/* EXAM CARD */
+.exam-card{backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);background:linear-gradient(135deg,rgba(255,198,79,0.07),rgba(255,198,79,0.03));border:1px solid rgba(255,198,79,0.18);border-radius:16px;padding:1.4rem;margin-bottom:0.875rem;transition:all 0.3s;}
+.exam-card:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(14,27,29,0.4);}
+.exam-banner{background:var(--grad3);border-radius:10px;padding:0.75rem 1rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.75rem;box-shadow:0 4px 16px rgba(255,198,79,0.2);}
+.exam-icon{width:30px;height:30px;border-radius:8px;background:rgba(32,55,59,0.3);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.exam-banner-text p{font-size:0.8rem;font-weight:600;color:var(--gm);}
+.exam-banner-text small{font-size:0.68rem;color:rgba(32,55,59,0.65);}
+
+/* CONTACT */
+.contact-page{min-height:calc(100vh - 56px);padding:3rem 2.5rem;display:flex;align-items:center;}
+.contact-inner{max-width:680px;margin:0 auto;width:100%;}
+.contact-eyebrow{font-size:0.63rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--ms);margin-bottom:0.35rem;}
+.contact-title{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--white);margin-bottom:0.5rem;font-style:italic;}
+.contact-sub{color:rgba(195,231,241,0.45);font-size:0.875rem;font-weight:300;margin-bottom:2rem;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
+.cf{backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);background:rgba(255,255,255,0.05);border:1px solid rgba(195,231,241,0.1);border-radius:14px;padding:1rem 1.2rem;transition:all 0.25s;}
+.cf:hover{background:rgba(255,255,255,0.08);border-color:rgba(195,231,241,0.2);transform:translateY(-2px);}
+.cf label{font-size:0.59rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:rgba(195,231,241,0.28);display:block;margin-bottom:0.22rem;}
+.cf p{color:rgba(195,231,241,0.88);font-size:0.85rem;font-weight:300;}
+.cf a{color:var(--lb);font-size:0.82rem;text-decoration:none;font-weight:400;transition:color 0.2s;}
+.cf a:hover{color:var(--sf);}
+.cf-wide{grid-column:1/-1;}
+
+/* COMING SOON */
+.coming{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(255,255,255,0.04);border:1px solid rgba(195,231,241,0.1);border-radius:16px;text-align:center;padding:4rem 2rem;}
+.coming-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,rgba(81,156,171,0.2),rgba(81,156,171,0.08));border:1px solid rgba(81,156,171,0.2);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.coming h3{font-family:'Playfair Display',serif;color:var(--white);margin-bottom:0.5rem;font-style:italic;font-size:1.2rem;}
+.coming p{font-size:0.875rem;color:rgba(195,231,241,0.45);font-weight:300;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(81,156,171,0.3);border-radius:4px;}
+::-webkit-scrollbar-thumb:hover{background:rgba(81,156,171,0.5);}
+
+@media(max-width:700px){
+  nav{padding:0 1.2rem;}
+  .hero{padding:2.5rem 1.25rem;}
+  .hero-inner{grid-template-columns:1fr;}
+  .intro-inner{grid-template-columns:1fr;}
+  .overview,.intro-band,.section{padding:1.5rem 1.25rem;}
+  .page-cards,.rubric-grid,.contact-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="bg-orb2"></div>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-mono">JM</div>
+    <div>
+      <div class="nav-title">OOP E-Portfolio</div>
+      <div class="nav-sub">COMP 009 · PUP</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')"    id="nav-home"    class="active">Home</a></li>
+    <li><a onclick="showPage('midterm')" id="nav-midterm">Midterm</a></li>
+    <li><a onclick="showPage('final')"   id="nav-final">Final</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <p class="eyebrow">COMP 009 · OOP E-Portfolio</p>
+        <h1 class="hero-greeting">Hi, I'm <em>JM!</em></h1>
+        <p class="hero-school">Polytechnic University of the Philippines</p>
+        <p class="hero-section-txt">BSIT 2-3 &nbsp;·&nbsp; Sir Severino M. Bedis Jr.</p>
+        <div class="hero-divider"></div>
+        <p class="hero-desc">A BSIT 2nd year student documenting my journey through Object-Oriented Programming — from Java fundamentals to real-world program design using classes, methods, decision structures, and loops.</p>
+        <div class="hero-traits">
+          <span class="trait">Creative</span><span class="trait">Compassionate</span><span class="trait">Funny</span><span class="trait">Java Programmer</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="glass" style="padding:1.75rem;">
+          <div class="info-row"><div class="info-lbl">Full Name</div><div class="info-val"><strong>John Michael R. Estrella</strong></div></div>
+          <div class="info-row"><div class="info-lbl">University</div><div class="info-val">Polytechnic University of the Philippines</div></div>
+          <div class="info-row"><div class="info-lbl">Section</div><div class="info-val">BSIT 2-3</div></div>
+          <div class="info-row"><div class="info-lbl">Course</div><div class="info-val">COMP 009 — Object-Oriented Programming</div></div>
+          <div class="info-row"><div class="info-lbl">Instructor</div><div class="info-val">Sir Severino M. Bedis Jr.</div></div>
+          <div class="info-row"><div class="info-lbl">Period</div><div class="info-val">A.Y. 2025–2026 · Midterm</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-band anim">
+    <div class="intro-inner">
+      <div class="intro-card">
+        <p>This e-portfolio presents my <strong>Midterm Project in Object-Oriented Programming</strong>. It includes activities, seatwork, quizzes, and outputs that demonstrate my understanding of core OOP concepts — classes, objects, methods, decision structures, loops, and encapsulation — all implemented in <strong>Java</strong>.</p>
+        <p>I'm really looking forward to an enjoyable time learning OOP with Sir Bedis. This year, I want to improve my programming skills, manage my time better, and strengthen my communication skills.</p>
+        <div class="tags" style="margin-top:0.5rem;">
+          <span class="tag t-ms">Java</span><span class="tag t-ms">OOP</span>
+          <span class="tag t-lb">Decision Structures</span><span class="tag t-lb">Methods</span>
+          <span class="tag t-gm">Loops</span><span class="tag t-gm">Encapsulation</span>
+          <span class="tag t-sf">Control Flow</span><span class="tag t-sf">Operators</span>
+        </div>
+      </div>
+      <div class="goals-glass">
+        <h4>My goals this year</h4>
+        <div class="goal-item"><div class="goal-dot"></div><span>Improve my OOP skills in Java</span></div>
+        <div class="goal-item"><div class="goal-dot"></div><span>Manage my time better</span></div>
+        <div class="goal-item"><div class="goal-dot"></div><span>Strengthen communication skills</span></div>
+        <div class="goal-item"><div class="goal-dot"></div><span>Build real-world Java programs</span></div>
+        <div class="goal-item"><div class="goal-dot"></div><span>Learn from Sir Bedis's guidance</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overview anim">
+    <p class="ov-eyebrow">Portfolio contents</p>
+    <h2 class="ov-title">What's inside?</h2>
+    <div class="page-cards">
+      <div class="page-card" onclick="showPage('midterm')">
+        <div class="page-card-icon icon-a">📘</div>
+        <h3>Midterm</h3>
+        <p>Quiz, seatwork, activities, exam reflection, and Java programs with full outputs.</p>
+      </div>
+      <div class="page-card" onclick="showPage('final')">
+        <div class="page-card-icon icon-b">🎯</div>
+        <h3>Final</h3>
+        <p>Final activities and exam — to be updated at semester end.</p>
+      </div>
+      <div class="page-card" onclick="showPage('contact')">
+        <div class="page-card-icon icon-c">✉️</div>
+        <h3>Contact</h3>
+        <p>Student details and academic contact information.</p>
+      </div>
+    </div>
+    <p class="ov-eyebrow" style="margin-top:2rem;">Grading rubric</p>
+    <h2 class="ov-title">Scoring breakdown</h2>
+    <div class="rubric-grid">
+      <div class="rubric-card"><p class="rubric-pts">20 <span>pts</span></p><p>Content Completeness</p></div>
+      <div class="rubric-card"><p class="rubric-pts">20 <span>pts</span></p><p>OOP Application</p></div>
+      <div class="rubric-card"><p class="rubric-pts">15 <span>pts</span></p><p>Code Presentation</p></div>
+      <div class="rubric-card"><p class="rubric-pts">15 <span>pts</span></p><p>Explanation & Reflection</p></div>
+      <div class="rubric-card"><p class="rubric-pts">10 <span>pts</span></p><p>Design & Layout</p></div>
+      <div class="rubric-card"><p class="rubric-pts">10 <span>pts</span></p><p>Navigation & Functionality</p></div>
+    </div>
+    <div class="rubric-total"><p class="rubric-pts">100</p><p>Total Points</p></div>
+  </div>
+</div>
+
+<!-- ══════════════ MIDTERM ══════════════ -->
+<div class="page" id="page-midterm">
+<div class="section">
+  <p class="section-eyebrow">Academic output</p>
+  <h2 class="section-title">Midterm portfolio</h2>
+
+  <!-- QUIZ -->
+  <div class="cat-block anim">
+    <div class="cat-header"><span class="cat-pill pill-quiz">Quiz</span><div class="cat-line"></div></div>
+    <div class="card">
+      <div class="card-top">
+        <div class="badge badge-sf">Q1</div>
+        <div><h3>Quiz #1 — Control Flow, Input/Output & Methods</h3><p class="card-meta">COMP 009 · BSIT 2-3 · Sir Severino M. Bedis Jr.</p></div>
+      </div>
+      <div class="score-wrap"><div class="score-badge">42 <small>/ 45</small></div><span class="score-lbl">93.3% · Excellent</span></div>
+      <div class="tags"><span class="tag t-sf">Control Flow</span><span class="tag t-sf">Input / Output</span><span class="tag t-ms">Methods</span><span class="tag t-lb">if-else</span><span class="tag t-lb">Loops</span></div>
+      <p style="margin-top:0.5rem;">This quiz covered Java control flow (if-else, switch-case, loops), standard I/O using <span class="ic">Scanner</span> and <span class="ic">System.out.println()</span>, and how to define and call static methods in Java.</p>
+      <div class="ref"><p class="ref-lbl">Reflection</p><p>Getting 42 out of 45 was a confidence booster. It showed I had a solid understanding of Java fundamentals. The three items I missed reminded me to be more careful with edge cases in control flow — particularly how certain loop conditions behave. Consistent practice really pays off, and I'll make sure to review those areas carefully.</p></div>
+    </div>
+  </div>
+
+  <!-- SEATWORK -->
+  <div class="cat-block anim">
+    <div class="cat-header"><span class="cat-pill pill-sw">Seatwork</span><div class="cat-line"></div></div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="badge badge-ms">SW2</div>
+        <div><h3>Seatwork #2 — Smart Wallet System</h3><p class="card-meta">Date: March 15, 2026 · COMP 009</p></div>
+      </div>
+      <div class="tags"><span class="tag t-lb">while loop</span><span class="tag t-lb">switch-case</span><span class="tag t-ms">Validation</span><span class="tag t-gm">Transaction Counter</span></div>
+      <p style="margin-top:0.5rem;">A menu-driven Smart Wallet System using <span class="ic">while(true)</span> and switch-case. Validates send amounts (min ₱100, max ₱1,500). Tracks successful transactions. Initial balance: ₱5,000.</p>
+      <code class="blk">import java.util.Scanner;
+
+public class SmartWalletSystemEstrella {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double balance = 5000;
+        int choice;
+        double amount;
+        int transactionCount = 0;
+
+        while (true) {
+            System.out.println("\n===== SMART WALLET MENU =====");
+            System.out.println("1. View Balance");
+            System.out.println("2. Cash In");
+            System.out.println("3. Send Money");
+            System.out.println("4. Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.println("Balance = " + balance);
+                    transactionCount++;
+                    break;
+                case 2:
+                    System.out.print("Enter Cash-In Amount: ");
+                    amount = sc.nextDouble();
+                    if (amount > 0) { balance += amount; transactionCount++;
+                        System.out.println("New Balance = " + balance); }
+                    else System.out.println("Invalid amount.");
+                    break;
+                case 3:
+                    System.out.print("Enter amount to send: ");
+                    amount = sc.nextDouble();
+                    if (amount < 100) System.out.println("Amount is below minimum (100).");
+                    else if (amount > 1500) System.out.println("Exceeds maximum limit (1500).");
+                    else if (amount > balance) System.out.println("Insufficient Balance.");
+                    else { balance -= amount; transactionCount++;
+                        System.out.println("Transaction Successful! Remaining: " + balance); }
+                    break;
+                case 4:
+                    System.out.println("Exiting program...");
+                    System.out.println("Total Successful Transactions: " + transactionCount);
+                    return;
+                default: System.out.println("Invalid choice.");
+            }
+        }
+    }
+}</code>
+      <p class="out-lbl">Sample output</p>
+      <div class="out-box"><p>===== SMART WALLET MENU =====
+Enter choice: 1  →  Balance = 5000.0
+
+Enter choice: 2
+Enter Cash-In Amount: 2000  →  New Balance = 7000.0
+
+Enter choice: 3
+Enter amount to send: 4000  →  Exceeds maximum limit (1500).
+
+Enter choice: 4
+Exiting program...
+Total Successful Transactions: 2</p></div>
+      <p style="margin-top:0.5rem;"><strong>Explanation:</strong> The <span class="ic">while(true)</span> loop keeps the program running until the user exits. Switch-case controls the menu. If-else validates transactions — only valid ones increment the counter.</p>
+      <div class="ref"><p class="ref-lbl">Reflection</p><p>This seatwork taught me how loops and switch-cases work together to build interactive programs. Writing validation logic showed me how real-world apps handle user input safely and gracefully.</p></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="badge badge-ms">SW3</div>
+        <div><h3>Seatwork #3 — Student Age Analyzer</h3><p class="card-meta">Date: April 15, 2026 · COMP 009</p></div>
+      </div>
+      <div class="tags"><span class="tag t-ms">Static Methods</span><span class="tag t-lb">if-else</span><span class="tag t-gm">String return type</span></div>
+      <p style="margin-top:0.5rem;">Uses a static method <span class="ic">getAgeCategory(int age)</span> that returns a category string (Child, Teenager, Adult, Senior Citizen) based on age range, then displays the result via a separate method.</p>
+      <code class="blk">import java.util.Scanner;
+
+public class StudentAgeAnalyzerEstrella {
+
+    public static String getAgeCategory(int age) {
+        if (age >= 0 && age <= 12)   return "Child";
+        else if (age <= 19)          return "Teenager";
+        else if (age < 60)           return "Adult";
+        else if (age >= 60)          return "Senior Citizen";
+        else                         return "Invalid age input";
+    }
+
+    public static void displayResult(String name, int age, String category) {
+        System.out.println("--- Student Information ---");
+        System.out.println("Name: "     + name);
+        System.out.println("Age: "      + age);
+        System.out.println("Category: " + category);
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter Student Name: ");
+        String name = scanner.nextLine();
+        System.out.print("Enter age: ");
+        int age = scanner.nextInt();
+        String category = getAgeCategory(age);
+        displayResult(name, age, category);
+        scanner.close();
+    }
+}</code>
+      <p class="out-lbl">Sample output</p>
+      <div class="out-box"><p>Enter Student Name: John Michael R. Estrella
+Enter age: 19
+
+--- Student Information ---
+Name: John Michael R. Estrella
+Age: 19
+Category: Teenager</p></div>
+      <div class="ref"><p class="ref-lbl">Reflection</p><p>This seatwork showed me the value of creating separate methods for logic and display. Splitting responsibilities makes code easier to read, reuse, and maintain — a foundational OOP principle I'll carry into all my future programs.</p></div>
+    </div>
+  </div>
+
+  <!-- ACTIVITIES -->
+  <div class="cat-block anim">
+    <div class="cat-header"><span class="cat-pill pill-act">Activities</span><div class="cat-line"></div></div>
+
+    <!-- A1 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="badge badge-gm">A1</div>
+        <div><h3>Activity #1 — Variables & Code Analysis</h3><p class="card-meta">Date: March 13, 2026 · COMP 009</p></div>
+      </div>
+      <div class="tags"><span class="tag t-lb">Instance Variables</span><span class="tag t-lb">Local Variables</span><span class="tag t-ms">Heap & Stack</span></div>
+      <p style="margin-top:0.6rem;"><strong>Part A — Variable identification table</strong></p>
+      <div class="tbl-wrap"><table class="var-table">
+        <thead><tr><th>Variable name</th><th>Data type</th><th>Variable type</th><th>Stored in</th></tr></thead>
+        <tbody>
+          <tr><td>owner</td><td class="type">String</td><td class="vtype">Instance</td><td class="mem">Heap</td></tr>
+          <tr><td>balance</td><td class="type">double</td><td class="vtype">Instance</td><td class="mem">Heap</td></tr>
+          <tr><td>acc1</td><td class="type">Account</td><td class="vtype">Local</td><td class="mem">Stack</td></tr>
+          <tr><td>acc2</td><td class="type">Account</td><td class="vtype">Local</td><td class="mem">Stack</td></tr>
+          <tr><td>acc3</td><td class="type">Account</td><td class="vtype">Local</td><td class="mem">Stack</td></tr>
+          <tr><td>args</td><td class="type">String</td><td class="vtype">Local</td><td class="mem">Stack</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:0.75rem;"><strong>Part B — Statement analysis table</strong></p>
+      <div class="tbl-wrap"><table class="exp-table">
+        <thead><tr><th>Statement</th><th>What happens</th><th>Memory impact</th></tr></thead>
+        <tbody>
+          <tr><td>Account acc1 = new Account("Carla", 5000);</td><td>New object with owner "Carla", balance 5000</td><td>Object in Heap; acc1 reference in Stack</td></tr>
+          <tr><td>Account acc2 = new Account("Diana", 7000);</td><td>Another object with owner "Diana", balance 7000</td><td>New object in Heap; acc2 in Stack</td></tr>
+          <tr><td>Account acc3 = acc1;</td><td>acc3 references the same object as acc1</td><td>Both acc1 and acc3 point to same Heap object</td></tr>
+          <tr><td>acc2.balance = 8000;</td><td>Diana's balance updated from 7000 to 8000</td><td>Changes value inside second Account object</td></tr>
+          <tr><td>acc3.owner = "Miguel";</td><td>Changes owner of the object acc3 references</td><td>acc1.owner also becomes "Miguel" (shared object)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="out-lbl">Part C — Output</p>
+      <div class="out-box"><p>Miguel  5000.0
+Diana   8000.0
+Miguel  5000.0</p></div>
+      <div class="ref"><p class="ref-lbl">Reflection</p><p>This activity clarified how Java manages memory — instance variables live in the Heap, local variables in the Stack. Seeing how two reference variables can point to the same object made object references click for me in a real way.</p></div>
+    </div>
+
+    <!-- A2 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="badge badge-gm">A2</div>
+        <div><h3>Activity #2 — Operators</h3><p class="card-meta">Date: March 13, 2026 · COMP 009</p></div>
+      </div>
+      <div class="tags"><span class="tag t-lb">Bitwise</span><span class="tag t-lb">Ternary</span><span class="tag t-ms">Assignment</span><span class="tag t-gm">Multiple Operators</span></div>
+      <p style="margin-top:0.6rem;"><strong>Part 1-1 · Bitwise operators</strong></p>
+      <code class="blk">public class BitwiseExample {
+    public static void main(String[] args) {
+        int a = 12, b = 5;
+        System.out.println("Bitwise AND: " + (a & b));
+        System.out.println("Bitwise OR: "  + (a | b));
+        System.out.println("Bitwise XOR: " + (a ^ b));
+    }
+}</code>
+      <p class="out-lbl">Output</p><div class="out-box"><p>Bitwise AND: 4
+Bitwise OR: 13
+Bitwise XOR: 9
+=== Code Execution Successful ===</p></div>
+      <p style="margin-top:0.75rem;"><strong>Part 1-2 · Ternary operator</strong></p>
+      <code class="blk">public class TernaryProgram {
+    public static void main(String[] args) {
+        int score = 85;
+        String status = (score >= 75) ? "Passed" : "Failed";
+        System.out.println("Student Status: " + status);
+    }
+}</code>
+      <p class="out-lbl">Output</p><div class="out-box"><p>Student Status: Passed
+=== Code Execution Successful ===</p></div>
+      <p style="margin-top:0.75rem;"><strong>Part 1-3 · Assignment operators</strong></p>
+      <code class="blk">public class AssignmentExample {
+    public static void main(String[] args) {
+        int value = 10;
+        value += 5; System.out.println("After += : " + value);
+        value -= 3; System.out.println("After -= : " + value);
+        value *= 2; System.out.println("After *= : " + value);
+        value /= 4; System.out.println("After /= : " + value);
+    }
+}</code>
+      <p class="out-lbl">Output</p><div class="out-box"><p>After += : 15
+After -= : 12
+After *= : 24
+After /= : 6
+=== Code Execution Successful ===</p></div>
+      <p style="margin-top:0.75rem;"><strong>Part 2 · Multiple operators combined</strong></p>
+      <code class="blk">public class MultipleOperatorsExample {
+    public static void main(String[] args) {
+        int a = 5, b = 3, c = 8;
+        System.out.println(a + b * 2);          // 11
+        System.out.println(++a + a++);          // 12
+        System.out.println(c - b + a);          // 12
+        System.out.println(a > b);              // true
+        System.out.println((a > b) && (c > a)); // true
+        System.out.println(c % b);              // 2
+    }
+}</code>
+      <p class="out-lbl">Output</p><div class="out-box"><p>11 / 12 / 12 / true / true / 2
+=== Code Execution Successful ===</p></div>
+      <div class="ref"><p class="ref-lbl">Reflection</p><p>This activity showed me the breadth of operators in Java. The ternary operator was the most interesting — it condenses if-else into one line. Combining multiple operators also reinforced how critical operator precedence is for getting correct results.</p></div>
+    </div>
+
+    <!-- A3 ATM -->
+    <div class="card">
+      <div class="card-top">
+        <div class="badge badge-gm">A3</div>
+        <div><h3>Activity #3 — Basic ATM System</h3><p class="card-meta">Date: April 15, 2026 · COMP 009</p></div>
+      </div>
+      <div class="tags"><span class="tag t-lb">do-while</span><span class="tag t-lb">switch-case</span><span class="tag t-ms">Input validation</span></div>
+      <p style="margin-top:0.5rem;">Menu-driven ATM with Check Balance, Deposit, Withdraw, and Exit. Uses a <span class="ic">do-while</span> loop. Withdrawal capped at ₱2,000. Initial balance: ₱5,000.</p>
+      <code class="blk">import java.util.Scanner;
+
+public class BasicATMSystemEstrella {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        double balance = 5000;
+        int choice; double amount;
+        do {
+            System.out.println("\n===== ATM MENU =====");
+            System.out.println("1. Check Balance  2. Deposit  3. Withdraw  4. Exit");
+            System.out.print("Enter your choice: ");
+            choice = input.nextInt();
+            switch (choice) {
+                case 1: System.out.println("Your current balance is: " + balance); break;
+                case 2:
+                    System.out.print("Enter amount to deposit: ");
+                    amount = input.nextDouble();
+                    if (amount > 0) { balance += amount; System.out.println("Deposit successful!"); }
+                    else System.out.println("Invalid amount."); break;
+                case 3:
+                    System.out.print("Enter amount to withdraw: ");
+                    amount = input.nextDouble();
+                    if (amount > 2000)    System.out.println("Maximum withdrawal is 2000 pesos only.");
+                    else if (amount > balance) System.out.println("Insufficient balance.");
+                    else if (amount <= 0) System.out.println("Invalid amount.");
+                    else { balance -= amount; System.out.println("Withdrawal successful!"); } break;
+                case 4: System.out.println("Thank you for using the ATM!"); break;
+                default: System.out.println("Invalid choice. Try again.");
+            }
+        } while (choice != 4);
+        input.close();
+    }
+}</code>
+      <p class="out-lbl">Output</p>
+      <div class="out-box"><p>===== ATM MENU =====
+Choice: 1 → Your current balance is: 5000.0
+
+Choice: 2 → Enter amount to deposit: 1000 → Deposit successful!
+
+Choice: 3 → Enter amount to withdraw: 2500
+Maximum withdrawal is 2000 pesos only.
+
+Choice: 4 → Thank you for using the ATM!
+=== Code Execution Successful ===</p></div>
+      <div class="ref"><p class="ref-lbl">Reflection</p><p>The ATM was great for combining loops, switch-case, and conditionals. The do-while loop was the perfect choice — the menu must show at least once before checking if the user wants to exit. Building this felt like writing a real application.</p></div>
+    </div>
+
+    <!-- A4 Enrollment -->
+    <div class="card">
+      <div class="card-top">
+        <div class="badge badge-gm">A4</div>
+        <div><h3>Activity #4 — Student Enrollment Assessment System</h3><p class="card-meta">Date: April 15, 2026 · COMP 009</p></div>
+      </div>
+      <div class="tags"><span class="tag t-lb">Nested if-else</span><span class="tag t-lb">switch-case</span><span class="tag t-ms">Score computation</span><span class="tag t-gm">Program recommendation</span></div>
+      <p style="margin-top:0.5rem;">Computes a final score (60% entrance exam + 40% interview), determines admission status, and recommends a program based on SHS strand using switch-case.</p>
+      <code class="blk">finalScore = (examScore * 0.6) + (interviewScore * 0.4);
+
+if (screeningResult.equalsIgnoreCase("Pass")) {
+    if      (finalScore >= 85) admissionResult = "Admitted with Scholarship";
+    else if (finalScore >= 75) admissionResult = "Admitted";
+    else if (finalScore >= 65) admissionResult = "Waitlisted";
+    else                       admissionResult = "Not Qualified";
+} else { admissionResult = "Not Qualified"; }
+
+switch (strand.toUpperCase()) {
+    case "STEM":  programRecommendation = "BSIT / BSCS"; break;
+    case "ABM":   programRecommendation = "BSBA";        break;
+    case "HUMSS": programRecommendation = "BSED / AB Communication"; break;
+    case "TVL":   programRecommendation = "BSIT";        break;
+    default:      programRecommendation = "General Program";
+}</code>
+      <p class="out-lbl">Output</p>
+      <div class="out-box"><p>Enter Student Name: John Michael R. Estrella
+Enter SHS Strand: STEM
+Entrance Exam Score: 75 | Interview Score: 90 | Screening: Pass
+
+===== ENROLLMENT ASSESSMENT RESULT =====
+Student Name: John Michael R. Estrella
+Strand: STEM | Entrance Exam Score: 75.0
+Admission Result: Admitted
+Recommended Program: BSIT / BSCS
+=== Code Execution Successful ===</p></div>
+      <div class="ref"><p class="ref-lbl">Reflection</p><p>The most complex activity so far — combining I/O, arithmetic, nested if-else, and switch-case in one program. Translating a real admission system's logic into code made it feel genuinely meaningful and practical.</p></div>
+    </div>
+
+    <!-- A5 Expense Tracker -->
+    <div class="card">
+      <div class="card-top">
+        <div class="badge badge-gm">A5</div>
+        <div><h3>Activity #5 — Personal Expense Tracker</h3><p class="card-meta">Date: April 15, 2026 · COMP 009</p></div>
+      </div>
+      <div class="tags"><span class="tag t-ms">Static methods</span><span class="tag t-ms">Return values</span><span class="tag t-lb">Parameters</span><span class="tag t-gm">Budget checking</span></div>
+      <p style="margin-top:0.5rem;">Four dedicated static methods: <span class="ic">displayTitle()</span>, <span class="ic">calculateTotal()</span>, <span class="ic">checkBudget()</span>, and <span class="ic">displayResult()</span> — each with a single responsibility.</p>
+      <code class="blk">public static void displayTitle() {
+    System.out.println("===== PERSONAL EXPENSE TRACKER =====");
+}
+public static double calculateTotal(double food, double transport,
+                                    double other, double entertainment) {
+    return food + transport + other + entertainment;
+}
+public static String checkBudget(double total, double budget) {
+    return (total > budget) ? "You have exceeded your budget!"
+                            : "You are within your budget.";
+}
+public static void displayResult(double total, double budget,
+                                 String status, double remaining) {
+    System.out.println("\n===== EXPENSE SUMMARY =====");
+    System.out.println("Total Expenses: "   + total);
+    System.out.println("Budget: "           + budget);
+    System.out.println("Remaining Budget: " + remaining);
+    System.out.println("Status: "           + status);
+}</code>
+      <p class="out-lbl">Output</p>
+      <div class="out-box"><p>===== PERSONAL EXPENSE TRACKER =====
+Enter your name: John Michael R. Estrella
+Food: 5000 | Transport: 300 | Other: 200 | Entertainment: 500
+Budget: 10000
+
+===== EXPENSE SUMMARY =====
+Total Expenses: 6000.0 | Budget: 10000.0
+Remaining Budget: 4000.0
+Status: You are within your budget.
+
+Thank you, John Michael R. Estrella!
+Great job managing your expenses!
+=== Code Execution Successful ===</p></div>
+      <div class="ref"><p class="ref-lbl">Reflection</p><p>My favorite activity — it felt like something I'd actually use. Decomposing into single-purpose methods showed me how scalable and readable good OOP design really is. Each method does one thing, together they form a complete system.</p></div>
+    </div>
+  </div>
+
+  <!-- EXAM -->
+  <div class="cat-block anim">
+    <div class="cat-header"><span class="cat-pill pill-exam">Exam</span><div class="cat-line"></div></div>
+    <div class="exam-card">
+      <div class="exam-banner">
+        <div class="exam-icon">📋</div>
+        <div class="exam-banner-text"><p>Midterm Examination</p><small>Written exam — answered on paper</small></div>
+      </div>
+      <div class="tags" style="margin-bottom:0.75rem;"><span class="tag t-sf">OOP Concepts</span><span class="tag t-sf">Java Fundamentals</span><span class="tag t-ms">Decision Structures</span><span class="tag t-ms">Methods</span></div>
+      <p style="font-size:0.845rem;color:rgba(195,231,241,0.6);font-weight:300;line-height:1.75;margin-bottom:0.5rem;">The midterm examination covered core topics from the period — Java OOP fundamentals, variable types and memory, operators, control flow, methods, and basic program design. Answered on paper in class.</p>
+      <div class="ref"><p class="ref-lbl">Reflection</p><p>The midterm exam was a true test of everything I practiced throughout the period. Writing code by hand without an IDE made me realize how important it is to genuinely understand syntax and logic — not just rely on autocomplete. It was challenging, but I felt prepared because of all the seatwork and activities. The exam reinforced that understanding the "why" behind every line of code is just as important as knowing the "how." I'm proud of the effort I put in and motivated to study even harder for the finals.</p></div>
+    </div>
+  </div>
+
+  <!-- ASSIGNMENT -->
+  <div class="cat-block anim">
+    <div class="cat-header"><span class="cat-pill pill-assign">Assignment</span><div class="cat-line"></div></div>
+    <div class="card">
+      <div class="card-top">
+        <div class="badge badge-lb">AS1</div>
+        <div><h3>Assignment #1 — Java Fundamentals Q&A</h3><p class="card-meta">Date: March 3, 2026 · COMP 009</p></div>
+      </div>
+      <div class="tags"><span class="tag t-lb">Java concepts</span><span class="tag t-ms">JVM / JDK / JRE</span><span class="tag t-gm">OOP theory</span><span class="tag t-gm">Platform independence</span></div>
+      <p style="margin-top:0.5rem;"><strong>Q1 – What is Java?</strong></p>
+      <p>Java is a high-level programming language for web, mobile, and desktop applications. Developed by Sun Microsystems, now owned by Oracle. Known for being simple, object-oriented, secure, and reliable — with automatic memory management and wide industry adoption.</p>
+      <p style="margin-top:0.5rem;"><strong>Q2 – Platform independence in Java</strong></p>
+      <p>Platform independence means a program runs on different OS without code changes. Java achieves this via "Write Once, Run Anywhere" — source compiles to bytecode, and the JVM translates it to machine language on any OS.</p>
+      <p style="margin-top:0.5rem;"><strong>Q3 – Main components of a Java program</strong></p>
+      <p>Class (blueprint), main method (entry point), variables (data storage), and methods (specific tasks). These components work together to make the program functional and structured.</p>
+      <p style="margin-top:0.5rem;"><strong>Q4 – JVM vs JRE vs JDK</strong></p>
+      <p>JVM runs the bytecode. JRE = JVM + libraries to run apps. JDK = JRE + compiler and debugger for development. In short: JVM runs, JRE runs Java apps, JDK builds Java programs.</p>
+      <p style="margin-top:0.5rem;"><strong>Q5 – Interpreted vs compiled vs hybrid languages</strong></p>
+      <p>Compiled languages translate source to machine code ahead of time. Interpreted languages execute line by line at runtime. Java is hybrid — compiles to bytecode first, then the JVM interprets at runtime.</p>
+      <div class="ref"><p class="ref-lbl">Reflection</p><p>Answering these conceptual questions built a solid theoretical foundation for everything I was coding. Understanding why Java is platform-independent and how JVM, JRE, and JDK relate made my day-to-day programming more deliberate and meaningful.</p></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ FINAL ══════════════ -->
+<div class="page" id="page-final">
+  <div class="section">
+    <p class="section-eyebrow">Academic output</p>
+    <h2 class="section-title">Final portfolio</h2>
+    <div class="coming anim">
+      <div class="coming-icon">📂</div>
+      <h3>To be updated</h3>
+      <p>Final quizzes, seatwork, activities, exam outputs, and reflections will appear here as the semester progresses.</p>
+      <div class="tags" style="justify-content:center;margin-top:1rem;">
+        <span class="tag t-sf">Final quizzes</span><span class="tag t-ms">Final activities</span><span class="tag t-lb">Final exam</span><span class="tag t-gm">Reflections</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-page">
+    <div class="contact-inner anim">
+      <p class="contact-eyebrow">Get in touch</p>
+      <h2 class="contact-title">Contact me</h2>
+      <p class="contact-sub">Feel free to reach out for academic collaboration or portfolio feedback.</p>
+      <div class="contact-grid">
+        <div class="cf"><label>Full name</label><p>John Michael R. Estrella</p></div>
+        <div class="cf"><label>Section</label><p>BSIT 2-3</p></div>
+        <div class="cf cf-wide"><label>University</label><p>Polytechnic University of the Philippines</p></div>
+        <div class="cf"><label>Course</label><p>COMP 009 — OOP</p></div>
+        <div class="cf"><label>Instructor</label><p>Sir Severino M. Bedis Jr.</p></div>
+        <div class="cf cf-wide"><label>School email</label><a href="mailto:johnmichaelrestrella@iskolarngbayan.pup.edu.ph">johnmichaelrestrella@iskolarngbayan.pup.edu.ph</a></div>
+        <div class="cf cf-wide"><label>Personal email</label><a href="mailto:jmestrella.bsit.pup@gmail.com">jmestrella.bsit.pup@gmail.com</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(initAnimations,50);
+}
+
+function initAnimations(){
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+  },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.page.active .anim').forEach(el=>{
+    el.classList.remove('visible');
+    obs.observe(el);
+  });
+}
+
+document.addEventListener('DOMContentLoaded',initAnimations);
+</script>
+</body>
+</html>
